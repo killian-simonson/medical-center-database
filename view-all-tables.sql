@@ -1,0 +1,15 @@
+use MedicalCenter;
+select * from Appointment;
+select * from Attachment;
+select * from AuditLog;
+select * from Budget;
+select * from `Case`;
+select * from ClinicalRecord;
+select * from FinancialTransaction;
+select * from Patient;
+select * from RecordLock;
+select * from Specialist;
+select * from SpecialistPayment;
+select * from Specialty;
+select * from TreatmentPlan;
+select * from User;
