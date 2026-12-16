@@ -221,6 +221,7 @@ CREATE TABLE `AuditLog` (
 -- Locking reads may deadlock under competing writes; retry the transaction.
 DELIMITER $$
 
+-- Validate current user; reject future birth dates and set registration date.
 CREATE TRIGGER Patient_before_insert
 BEFORE INSERT ON `Patient`
 FOR EACH ROW
@@ -238,6 +239,7 @@ BEGIN
     SET NEW.reg_date = CURRENT_DATE();
 END$$
 
+-- Validate current user and reject conflicting effective patient locks; reject future birth dates.
 CREATE TRIGGER Patient_before_update
 BEFORE UPDATE ON `Patient`
 FOR EACH ROW
@@ -260,6 +262,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER Patient_before_delete
 BEFORE DELETE ON `Patient`
 FOR EACH ROW
@@ -278,6 +281,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER Case_before_insert
 BEFORE INSERT ON `Case`
 FOR EACH ROW
@@ -297,6 +301,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks for both original and new patients; prohibit changing the patient.
 CREATE TRIGGER Case_before_update
 BEFORE UPDATE ON `Case`
 FOR EACH ROW
@@ -327,6 +332,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER Case_before_delete
 BEFORE DELETE ON `Case`
 FOR EACH ROW
@@ -346,6 +352,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER ClinicalRecord_before_insert
 BEFORE INSERT ON `ClinicalRecord`
 FOR EACH ROW
@@ -365,6 +372,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks for both original and new patients.
 CREATE TRIGGER ClinicalRecord_before_update
 BEFORE UPDATE ON `ClinicalRecord`
 FOR EACH ROW
@@ -392,6 +400,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER ClinicalRecord_before_delete
 BEFORE DELETE ON `ClinicalRecord`
 FOR EACH ROW
@@ -411,6 +420,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks; require future datetime and matching case patient.
 CREATE TRIGGER Appointment_before_insert
 BEFORE INSERT ON `Appointment`
 FOR EACH ROW
@@ -436,6 +446,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks for both original and new patients; validate changed datetime and matching case patient.
 CREATE TRIGGER Appointment_before_update
 BEFORE UPDATE ON `Appointment`
 FOR EACH ROW
@@ -469,6 +480,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER Appointment_before_delete
 BEFORE DELETE ON `Appointment`
 FOR EACH ROW
@@ -488,6 +500,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER FinancialTransaction_before_insert
 BEFORE INSERT ON `FinancialTransaction`
 FOR EACH ROW
@@ -507,6 +520,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks for both original and new patients.
 CREATE TRIGGER FinancialTransaction_before_update
 BEFORE UPDATE ON `FinancialTransaction`
 FOR EACH ROW
@@ -534,6 +548,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER FinancialTransaction_before_delete
 BEFORE DELETE ON `FinancialTransaction`
 FOR EACH ROW
@@ -553,6 +568,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks; set upload time.
 CREATE TRIGGER Attachment_before_insert
 BEFORE INSERT ON `Attachment`
 FOR EACH ROW
@@ -573,6 +589,7 @@ BEGIN
     SET NEW.upload_time = NOW();
 END$$
 
+-- Validate current user and reject conflicting effective patient locks for both original and new patients.
 CREATE TRIGGER Attachment_before_update
 BEFORE UPDATE ON `Attachment`
 FOR EACH ROW
@@ -600,6 +617,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER Attachment_before_delete
 BEFORE DELETE ON `Attachment`
 FOR EACH ROW
@@ -619,6 +637,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks; calculate total amount.
 CREATE TRIGGER SpecialistPayment_before_insert
 BEFORE INSERT ON `SpecialistPayment`
 FOR EACH ROW
@@ -639,6 +658,7 @@ BEGIN
     SET NEW.total_amount = ROUND(NEW.hourly_rate * NEW.hours, 2);
 END$$
 
+-- Validate current user and reject conflicting effective patient locks for both original and new patients; recalculate total amount.
 CREATE TRIGGER SpecialistPayment_before_update
 BEFORE UPDATE ON `SpecialistPayment`
 FOR EACH ROW
@@ -667,6 +687,7 @@ BEGIN
     SET NEW.total_amount = ROUND(NEW.hourly_rate * NEW.hours, 2);
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER SpecialistPayment_before_delete
 BEFORE DELETE ON `SpecialistPayment`
 FOR EACH ROW
@@ -686,6 +707,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks; set approval time.
 CREATE TRIGGER Budget_before_insert
 BEFORE INSERT ON `Budget`
 FOR EACH ROW
@@ -706,6 +728,7 @@ BEGIN
     SET NEW.approved_at = NOW();
 END$$
 
+-- Validate current user and reject conflicting effective patient locks for both original and new patients.
 CREATE TRIGGER Budget_before_update
 BEFORE UPDATE ON `Budget`
 FOR EACH ROW
@@ -733,6 +756,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER Budget_before_delete
 BEFORE DELETE ON `Budget`
 FOR EACH ROW
@@ -752,6 +776,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER TreatmentPlan_before_insert
 BEFORE INSERT ON `TreatmentPlan`
 FOR EACH ROW
@@ -771,6 +796,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks for both original and new patients.
 CREATE TRIGGER TreatmentPlan_before_update
 BEFORE UPDATE ON `TreatmentPlan`
 FOR EACH ROW
@@ -798,6 +824,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate current user and reject conflicting effective patient locks.
 CREATE TRIGGER TreatmentPlan_before_delete
 BEFORE DELETE ON `TreatmentPlan`
 FOR EACH ROW
@@ -817,6 +844,7 @@ BEGIN
     END IF;
 END$$
 
+-- Require the associated User to have the SPECIALIST role.
 CREATE TRIGGER Specialist_before_insert
 BEFORE INSERT ON `Specialist`
 FOR EACH ROW
@@ -826,6 +854,7 @@ BEGIN
     END IF;
 END$$
 
+-- Require the associated User to have the SPECIALIST role.
 CREATE TRIGGER Specialist_before_update
 BEFORE UPDATE ON `Specialist`
 FOR EACH ROW
@@ -835,6 +864,7 @@ BEGIN
     END IF;
 END$$
 
+-- Prevent changing the role of a User associated with a Specialist.
 CREATE TRIGGER User_before_update
 BEFORE UPDATE ON `User`
 FOR EACH ROW
@@ -844,6 +874,7 @@ BEGIN
     END IF;
 END$$
 
+-- Validate owner, reject existing effective locks, and initialize a ten-minute lock.
 CREATE TRIGGER RecordLock_before_insert
 BEFORE INSERT ON `RecordLock`
 FOR EACH ROW
@@ -867,6 +898,7 @@ BEGIN
     SET NEW.status = 'ACTIVE';
 END$$
 
+-- Validate lock identity and user; enforce renewal, release, expiration and history rules.
 CREATE TRIGGER RecordLock_before_update
 BEFORE UPDATE ON `RecordLock`
 FOR EACH ROW
@@ -906,6 +938,7 @@ BEGIN
     END IF;
 END$$
 
+-- Prevent deletion of lock history.
 CREATE TRIGGER RecordLock_before_delete
 BEFORE DELETE ON `RecordLock`
 FOR EACH ROW
@@ -915,6 +948,7 @@ BEGIN
     END IF;
 END$$
 
+-- Log the inserted record in AuditLog.
 CREATE TRIGGER Patient_after_insert
 AFTER INSERT ON `Patient`
 FOR EACH ROW
@@ -923,6 +957,7 @@ BEGIN
     VALUES (@current_user_id, 'Patient', NEW.patient_id, 'INSERT', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log each changed attribute with its old and new values in AuditLog.
 CREATE TRIGGER Patient_after_update
 AFTER UPDATE ON `Patient`
 FOR EACH ROW
@@ -973,6 +1008,7 @@ BEGIN
     END IF;
 END$$
 
+-- Log the deleted record in AuditLog.
 CREATE TRIGGER Patient_after_delete
 AFTER DELETE ON `Patient`
 FOR EACH ROW
@@ -981,6 +1017,7 @@ BEGIN
     VALUES (@current_user_id, 'Patient', OLD.patient_id, 'DELETE', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log the inserted record in AuditLog.
 CREATE TRIGGER Case_after_insert
 AFTER INSERT ON `Case`
 FOR EACH ROW
@@ -989,6 +1026,7 @@ BEGIN
     VALUES (@current_user_id, 'Case', NEW.case_id, 'INSERT', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log each changed attribute with its old and new values in AuditLog.
 CREATE TRIGGER Case_after_update
 AFTER UPDATE ON `Case`
 FOR EACH ROW
@@ -1023,6 +1061,7 @@ BEGIN
     END IF;
 END$$
 
+-- Log the deleted record in AuditLog.
 CREATE TRIGGER Case_after_delete
 AFTER DELETE ON `Case`
 FOR EACH ROW
@@ -1031,6 +1070,7 @@ BEGIN
     VALUES (@current_user_id, 'Case', OLD.case_id, 'DELETE', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log the inserted record in AuditLog.
 CREATE TRIGGER ClinicalRecord_after_insert
 AFTER INSERT ON `ClinicalRecord`
 FOR EACH ROW
@@ -1039,6 +1079,7 @@ BEGIN
     VALUES (@current_user_id, 'ClinicalRecord', NEW.record_id, 'INSERT', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log each changed attribute with its old and new values in AuditLog.
 CREATE TRIGGER ClinicalRecord_after_update
 AFTER UPDATE ON `ClinicalRecord`
 FOR EACH ROW
@@ -1065,6 +1106,7 @@ BEGIN
     END IF;
 END$$
 
+-- Log the deleted record in AuditLog.
 CREATE TRIGGER ClinicalRecord_after_delete
 AFTER DELETE ON `ClinicalRecord`
 FOR EACH ROW
@@ -1073,6 +1115,7 @@ BEGIN
     VALUES (@current_user_id, 'ClinicalRecord', OLD.record_id, 'DELETE', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log the inserted record in AuditLog.
 CREATE TRIGGER Appointment_after_insert
 AFTER INSERT ON `Appointment`
 FOR EACH ROW
@@ -1081,6 +1124,7 @@ BEGIN
     VALUES (@current_user_id, 'Appointment', NEW.appointment_id, 'INSERT', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log each changed attribute with its old and new values in AuditLog.
 CREATE TRIGGER Appointment_after_update
 AFTER UPDATE ON `Appointment`
 FOR EACH ROW
@@ -1131,6 +1175,7 @@ BEGIN
     END IF;
 END$$
 
+-- Log the deleted record in AuditLog.
 CREATE TRIGGER Appointment_after_delete
 AFTER DELETE ON `Appointment`
 FOR EACH ROW
@@ -1139,6 +1184,7 @@ BEGIN
     VALUES (@current_user_id, 'Appointment', OLD.appointment_id, 'DELETE', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log the inserted record in AuditLog.
 CREATE TRIGGER FinancialTransaction_after_insert
 AFTER INSERT ON `FinancialTransaction`
 FOR EACH ROW
@@ -1147,6 +1193,7 @@ BEGIN
     VALUES (@current_user_id, 'FinancialTransaction', NEW.transaction_id, 'INSERT', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log each changed attribute with its old and new values in AuditLog.
 CREATE TRIGGER FinancialTransaction_after_update
 AFTER UPDATE ON `FinancialTransaction`
 FOR EACH ROW
@@ -1185,6 +1232,7 @@ BEGIN
     END IF;
 END$$
 
+-- Log the deleted record in AuditLog.
 CREATE TRIGGER FinancialTransaction_after_delete
 AFTER DELETE ON `FinancialTransaction`
 FOR EACH ROW
@@ -1193,6 +1241,7 @@ BEGIN
     VALUES (@current_user_id, 'FinancialTransaction', OLD.transaction_id, 'DELETE', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log the inserted record in AuditLog.
 CREATE TRIGGER SpecialistPayment_after_insert
 AFTER INSERT ON `SpecialistPayment`
 FOR EACH ROW
@@ -1201,6 +1250,7 @@ BEGIN
     VALUES (@current_user_id, 'SpecialistPayment', NEW.payment_id, 'INSERT', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log each changed attribute with its old and new values in AuditLog.
 CREATE TRIGGER SpecialistPayment_after_update
 AFTER UPDATE ON `SpecialistPayment`
 FOR EACH ROW
@@ -1231,6 +1281,7 @@ BEGIN
     END IF;
 END$$
 
+-- Log the deleted record in AuditLog.
 CREATE TRIGGER SpecialistPayment_after_delete
 AFTER DELETE ON `SpecialistPayment`
 FOR EACH ROW
@@ -1239,6 +1290,7 @@ BEGIN
     VALUES (@current_user_id, 'SpecialistPayment', OLD.payment_id, 'DELETE', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log the inserted record in AuditLog.
 CREATE TRIGGER Budget_after_insert
 AFTER INSERT ON `Budget`
 FOR EACH ROW
@@ -1247,6 +1299,7 @@ BEGIN
     VALUES (@current_user_id, 'Budget', NEW.budget_id, 'INSERT', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log each changed attribute with its old and new values in AuditLog.
 CREATE TRIGGER Budget_after_update
 AFTER UPDATE ON `Budget`
 FOR EACH ROW
@@ -1285,6 +1338,7 @@ BEGIN
     END IF;
 END$$
 
+-- Log the deleted record in AuditLog.
 CREATE TRIGGER Budget_after_delete
 AFTER DELETE ON `Budget`
 FOR EACH ROW
@@ -1293,6 +1347,7 @@ BEGIN
     VALUES (@current_user_id, 'Budget', OLD.budget_id, 'DELETE', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log the inserted record in AuditLog.
 CREATE TRIGGER TreatmentPlan_after_insert
 AFTER INSERT ON `TreatmentPlan`
 FOR EACH ROW
@@ -1301,6 +1356,7 @@ BEGIN
     VALUES (@current_user_id, 'TreatmentPlan', NEW.plan_id, 'INSERT', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Log each changed attribute with its old and new values in AuditLog.
 CREATE TRIGGER TreatmentPlan_after_update
 AFTER UPDATE ON `TreatmentPlan`
 FOR EACH ROW
@@ -1331,6 +1387,7 @@ BEGIN
     END IF;
 END$$
 
+-- Log the deleted record in AuditLog.
 CREATE TRIGGER TreatmentPlan_after_delete
 AFTER DELETE ON `TreatmentPlan`
 FOR EACH ROW
@@ -1339,6 +1396,7 @@ BEGIN
     VALUES (@current_user_id, 'TreatmentPlan', OLD.plan_id, 'DELETE', NOW(), NULL, NULL, NULL);
 END$$
 
+-- Prevent modification of audit history.
 CREATE TRIGGER AuditLog_before_update
 BEFORE UPDATE ON `AuditLog`
 FOR EACH ROW
@@ -1348,6 +1406,7 @@ BEGIN
     END IF;
 END$$
 
+-- Prevent deletion of audit history.
 CREATE TRIGGER AuditLog_before_delete
 BEFORE DELETE ON `AuditLog`
 FOR EACH ROW
@@ -1356,6 +1415,7 @@ BEGIN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Audit history cannot be modified or deleted';
     END IF;
 END$$
+
 DELIMITER ;
 
 -- ============================================================
