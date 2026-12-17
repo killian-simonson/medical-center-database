@@ -894,7 +894,7 @@ BEGIN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Patient already locked';
     END IF;
     SET NEW.`start` = NOW();
-    SET NEW.expires_at = NEW.`start` + INTERVAL 10 MINUTE;
+    SET NEW.expires_at = NEW.`start` + INTERVAL 1 MINUTE; -- CHANGE THIS
     SET NEW.status = 'ACTIVE';
 END$$
 
